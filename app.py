@@ -1,13 +1,3 @@
-"""
-Data Analysis & Machine Learning web app (Streamlit)  —  Project 7: Diabetes Prediction.
-
-Works with ANY tabular classification dataset (CSV / Excel): pick the target in the sidebar.
-Tabs: Dashboard · Data Explorer · Data Cleaning · EDA · Visualization · Preprocessing ·
-      Machine Learning · Prediction · Export & Reports
-Run:  streamlit run app.py
-The logic lives in core/ (cleaning, stats, preprocessing, models, report); the tabs live in ui/ (one module each);
-this file only reads the sidebar / settings, runs the cleaning, and hands the results to the tabs.
-"""
 import glob
 import io
 import os
@@ -17,29 +7,29 @@ from types import SimpleNamespace
 import pandas as pd
 import streamlit as st
 
-# make `core` and `ui` importable wherever the app is started from (streamlit run, AppTest, another working directory)
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from core import cleaning as cl  # noqa: E402
-from core import preprocessing as pp  # noqa: E402
-from core import stats as stt  # noqa: E402
-from ui import tab_cleaning as ui_cleaning  # noqa: E402
-from ui import tab_dashboard as ui_dashboard  # noqa: E402
-from ui import tab_eda as ui_eda  # noqa: E402
-from ui import tab_explorer as ui_explorer  # noqa: E402
-from ui import tab_export as ui_export  # noqa: E402
-from ui import tab_ml as ui_ml  # noqa: E402
-from ui import tab_prediction as ui_prediction  # noqa: E402
-from ui import tab_preprocessing as ui_preprocessing  # noqa: E402
-from ui import tab_visualization as ui_visualization  # noqa: E402
-from ui.common import DATA_DIR, load_data, run_cleaning, run_tests  # noqa: E402
+from core import cleaning as cl 
+from core import preprocessing as pp 
+from core import stats as stt 
+from ui import tab_cleaning as ui_cleaning  
+from ui import tab_dashboard as ui_dashboard  
+from ui import tab_eda as ui_eda 
+from ui import tab_explorer as ui_explorer  
+from ui import tab_export as ui_export 
+from ui import tab_ml as ui_ml  
+from ui import tab_prediction as ui_prediction  
+from ui import tab_preprocessing as ui_preprocessing  
+from ui import tab_visualization as ui_visualization  
+from ui.common import DATA_DIR, load_data, run_cleaning, run_tests 
 
 TARGET_HINTS = ["outcome", "target", "label", "class", "diagnosis", "y"]
 
 st.set_page_config(page_title="Data Analysis & ML", layout="wide")
 st.title("Data Analysis & Machine Learning: Diabetes Prediction")
 st.caption("Project 7 · upload any CSV/Excel table → explore → clean → analyse → visualise → preprocess → train & compare models → predict → export")
-st.session_state["_chart_keys"] = {}          # reset the per-run counter used for the chart download buttons
+st.session_state["_chart_keys"] = {}       
 
 # =====================================================================
 # 1) Data source + target
