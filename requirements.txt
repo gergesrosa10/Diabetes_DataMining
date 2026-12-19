@@ -1,0 +1,13 @@
+# Tested with Python 3.12 (pandas 3 / numpy 2 need Python 3.11+). Exact versions = reproducible results.
+streamlit==1.68.0
+pandas==3.0.6
+numpy==2.5.4
+scikit-learn==1.9.1
+scipy==1.18.1
+imbalanced-learn==0.14.2
+joblib==1.6.0
+openpyxl==3.1.5
+fpdf2==2.9.0
+altair==6.4.0
+matplotlib==3.11.2        # the notebook only
+seaborn==0.13.2           # the notebook only
